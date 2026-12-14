@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { CartCheckoutDrawer } from '@/components/CartCheckoutDrawer';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
+import { StoreProvider } from '@/context/StoreContext';
+import { BRAND } from '@/data/brand';
 
 export const metadata: Metadata = {
-  title: 'RelxMongolia — RELX & WAKA албан ёсны онлайн дэлгүүр',
-  description:
-    'RelxMongolia (relxmongolia.mn) — RELX Vibe, Essential, Pocket 10000, MagicGo 6000, WAKA Smash2.0, MB6000, Zimo Pouch болон N95 WAKUP албан ёсны дэлгүүр.',
+  title: `${BRAND.name} — ${BRAND.tagline}`,
+  description: BRAND.description,
+  icons: {
+    icon: BRAND.faviconUrl,
+  },
 };
 
 export default function RootLayout({
@@ -27,7 +34,14 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
         />
       </head>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        <StoreProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+          <CartCheckoutDrawer />
+        </StoreProvider>
+      </body>
     </html>
   );
 }
