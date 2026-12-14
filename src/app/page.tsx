@@ -1,29 +1,32 @@
 import Link from 'next/link';
-import { ArrowRight, QrCode, Receipt, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, Percent } from 'lucide-react';
 import { ProductCard } from '@/components/ProductCard';
 import { BRAND } from '@/data/brand';
-import { CATEGORIES, PRODUCTS } from '@/data/catalog';
+import { CATEGORIES, getDiscountPercent, PRODUCTS } from '@/data/catalog';
 
 export default function HomePage() {
-  const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 8);
+  const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 4);
+  const discountedProducts = PRODUCTS.filter(
+    (p) => getDiscountPercent(p) !== null,
+  ).slice(0, 4);
   const categoryCards = CATEGORIES.filter((c) => c.id !== 'all');
 
   return (
-    <div className="mx-auto max-w-6xl space-y-16 px-4 py-8">
+    <div className="mx-auto max-w-[1440px] space-y-14 px-4 py-6 sm:px-6 lg:px-10">
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-950 text-white shadow-xl">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="p-8 sm:p-10 lg:col-span-6">
+        <div className="grid items-center gap-6 lg:grid-cols-12">
+          <div className="p-7 sm:p-10 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/15 px-3 py-1 text-[11px] font-bold text-sky-300">
               <span>RELX & WAKA · Албан ёсны дэлгүүр</span>
             </div>
 
-            <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+            <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
               {BRAND.name} — Орчин үеийн{' '}
               <span className="text-sky-400">RELX & WAKA</span> цуврал
             </h1>
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
               Vibe Device, Essential, Pocket 10000, MagicGo 6000, WAKA Smash 2.0 болон
               под сонголтуудыг албан ёсны баталгаа, QPay төлбөр, eBarimt цахим баримттайгаар
               захиалаарай.
@@ -38,14 +41,15 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/products?category=relx-pods"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs font-bold text-white transition-colors hover:border-sky-400"
+                href="/products?discounted=true"
+                className="inline-flex items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/15 px-5 py-3 text-xs font-bold text-rose-200 transition-colors hover:border-rose-400 hover:bg-rose-500/25"
               >
-                <span>RELX & VIBE под</span>
+                <Percent className="h-3.5 w-3.5" />
+                <span>Хямдралтай бүтээгдэхүүн</span>
               </Link>
             </div>
 
-            <div className="mt-7 grid grid-cols-3 gap-3 border-t border-slate-800 pt-5 text-center sm:text-left">
+            <div className="mt-7 grid grid-cols-3 gap-4 border-t border-slate-800 pt-5 text-center sm:text-left">
               <div>
                 <div className="font-display text-lg font-bold text-white">17+</div>
                 <div className="text-[11px] text-slate-400">Албан ёсны загвар</div>
@@ -69,57 +73,6 @@ export default function HomePage() {
               className="h-full w-full object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-slate-950 lg:via-slate-950/20 lg:to-transparent" />
-          </div>
-        </div>
-      </section>
-
-      {/* Value Props */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-xs font-bold text-slate-950">Албан ёсны баталгаа</h3>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              RELX, WAKA, Zimo, WAKUP баталгаат бүтээгдэхүүн
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
-            <QrCode className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-xs font-bold text-slate-950">QPay шуурхай төлбөр</h3>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              Монголын бүх банкны апп-аар QR уншуулан төлнө
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
-            <Receipt className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-xs font-bold text-slate-950">eBarimt цахим баримт</h3>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              Хувь хүн болон байгууллагын НӨАТ-ын баримттай
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
-            <Truck className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-xs font-bold text-slate-950">24–48 цагт хүргэлт</h3>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              УБ 6 дүүрэгт ажлын өдрүүдэд 6,000₮ (доод дүн 30,000₮)
-            </p>
           </div>
         </div>
       </section>
@@ -174,7 +127,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products */}
+      {/* Featured Products — strictly 1 row */}
       <section>
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -193,8 +146,37 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Discounted Products — 1 row */}
+      <section>
+        <div className="flex items-end justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
+                <Percent className="h-3 w-3" />
+                <span>Онцгой хямдрал</span>
+              </div>
+              <h2 className="mt-1 font-display text-2xl font-bold text-slate-950">
+                Хямдралтай бүтээгдэхүүнүүд
+              </h2>
+            </div>
+          </div>
+          <Link
+            href="/products?discounted=true"
+            className="text-xs font-bold text-rose-600 hover:text-rose-800"
+          >
+            Бүх хямдрал үзэх →
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {discountedProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
@@ -210,7 +192,7 @@ export default function HomePage() {
           <img
             src={BRAND.secondaryBannerUrl}
             alt="RELX Pocket 10000"
-            className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent p-6 text-white">
             <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
@@ -230,7 +212,7 @@ export default function HomePage() {
           <img
             src={BRAND.wakaBannerUrl}
             alt="WAKA цуврал"
-            className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent p-6 text-white">
             <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300">

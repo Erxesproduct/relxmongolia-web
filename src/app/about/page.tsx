@@ -14,7 +14,7 @@ import { BRAND } from '@/data/brand';
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-12">
+    <div className="mx-auto max-w-[1440px] space-y-8 px-4 py-10 sm:px-6 lg:px-10">
       <div className="rounded-3xl border border-slate-200 bg-white p-8">
         <span className="rounded-full bg-sky-50 px-3 py-1 text-[11px] font-bold text-sky-700">
           {BRAND.domain}
