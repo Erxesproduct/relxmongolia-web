@@ -189,6 +189,7 @@ export const PRODUCTS: Product[] = [
     series: 'MagicGo 6000',
     categoryId: 'relx-devices',
     priceMnt: 29000,
+    originalPriceMnt: 33000,
     stock: 110,
     badge: '6,000 соролт',
     featured: true,
@@ -324,6 +325,7 @@ export const PRODUCTS: Product[] = [
     series: 'MB6000',
     categoryId: 'waka',
     priceMnt: 36000,
+    originalPriceMnt: 42000,
     stock: 90,
     badge: 'WAKA · Kit',
     shortDescription:

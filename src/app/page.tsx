@@ -1,18 +1,18 @@
 import Link from 'next/link';
 import { ArrowRight, Percent } from 'lucide-react';
-import { ProductCard } from '@/components/ProductCard';
+import { ProductCarouselSection } from '@/components/ProductCarouselSection';
 import { BRAND } from '@/data/brand';
 import { CATEGORIES, getDiscountPercent, PRODUCTS } from '@/data/catalog';
 
 export default function HomePage() {
-  const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 4);
+  const featuredProducts = PRODUCTS.filter((p) => p.featured);
   const discountedProducts = PRODUCTS.filter(
     (p) => getDiscountPercent(p) !== null,
-  ).slice(0, 4);
+  );
   const categoryCards = CATEGORIES.filter((c) => c.id !== 'all');
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-14 px-4 py-6 sm:px-6 lg:px-10">
+    <div className="mx-auto max-w-[1440px] space-y-12 px-4 py-6 sm:px-6 lg:px-10">
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-950 text-white shadow-xl">
         <div className="grid items-center gap-6 lg:grid-cols-12">
@@ -101,7 +101,7 @@ export default function HomePage() {
             <Link
               key={cat.id}
               href={`/products?category=${cat.id}`}
-              className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md"
+              className="group flex items-center gap-4 rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-xs backdrop-blur transition-all hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md"
             >
               {cat.imageUrl && (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -127,60 +127,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products — strictly 1 row */}
-      <section>
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-slate-950">
-              Онцлох бүтээгдэхүүнүүд
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Хамгийн эрэлттэй RELX болон WAKA загварууд
-            </p>
-          </div>
-          <Link
-            href="/products"
-            className="text-xs font-bold text-sky-700 hover:text-sky-900"
-          >
-            Бүх 17 бүтээгдэхүүн →
-          </Link>
-        </div>
+      {/* Featured Products — 1-row carousel with 2-sided arrows + vibrant sky/indigo surface */}
+      <ProductCarouselSection
+        title="Онцлох бүтээгдэхүүнүүд"
+        subtitle="Хамгийн эрэлттэй RELX болон WAKA загварууд"
+        badgeText="Онцлох сонголт"
+        viewAllHref="/products"
+        viewAllLabel="Бүх 17 бүтээгдэхүүн →"
+        products={featuredProducts}
+        variant="featured"
+      />
 
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
-
-      {/* Discounted Products — 1 row */}
-      <section>
-        <div className="flex items-end justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
-                <Percent className="h-3 w-3" />
-                <span>Онцгой хямдрал</span>
-              </div>
-              <h2 className="mt-1 font-display text-2xl font-bold text-slate-950">
-                Хямдралтай бүтээгдэхүүнүүд
-              </h2>
-            </div>
-          </div>
-          <Link
-            href="/products?discounted=true"
-            className="text-xs font-bold text-rose-600 hover:text-rose-800"
-          >
-            Бүх хямдрал үзэх →
-          </Link>
-        </div>
-
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {discountedProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+      {/* Discounted Products — 1-row carousel with 2-sided arrows + vibrant rose/amber surface */}
+      <ProductCarouselSection
+        title="Хямдралтай бүтээгдэхүүнүүд"
+        subtitle="Онцгой үнээр авах боломжтой бэлэн загварууд"
+        badgeText="Онцгой хямдрал"
+        viewAllHref="/products?discounted=true"
+        viewAllLabel="Бүх хямдрал үзэх →"
+        products={discountedProducts}
+        variant="discounted"
+      />
 
       {/* Promo Banners */}
       <section className="grid gap-5 md:grid-cols-2">
